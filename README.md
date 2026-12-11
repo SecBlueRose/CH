@@ -1,3 +1,10 @@
 # MAIN REPO FOR ADS
-Student name: Konstantin Khan \n
-Group: CS-2624
+**Student name:** Konstantin Khan  
+**Group:** CS-2624  
+
+
+## Assignments  
+- [ ] [Assignment 1: Recursive functions and algorithms](./assignment-1)
+- [ ] [Assignment 2: Physical and Logical Data Structures](./assignment-2)
+- [ ] [Assignment 3: Sorting and Searching algorithms](./assignment-3)
+- [ ] [Assignment 4: Graph, BFS and DFS algorithms](./assignment-4)
