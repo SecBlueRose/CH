@@ -1,7 +1,7 @@
 import java.util.Scanner;
 public class BaseDigitSum {
     static int calls = 0;
-    static int digitSum(int n, int b){
+    static int DigitSum(int n, int b){
         calls++;
         System.out.println("calls:" + calls);
         if (n == 0){
@@ -9,7 +9,7 @@ public class BaseDigitSum {
         }
         int lastDigit = n%b;
         int rest = n/b;
-        return lastDigit + digitSum(rest, b);
+        return lastDigit + DigitSum(rest, b);
 
     }
     public static void main(String[] args){
@@ -20,7 +20,7 @@ public class BaseDigitSum {
             System.out.println("Wrong input");
                     return ;
         }
-        System.out.println(digitSum(n, b));
+        System.out.println(DigitSum(n, b));
 
     }
     }
