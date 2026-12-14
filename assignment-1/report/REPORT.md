@@ -163,4 +163,4 @@ Example: 5 → `5 | 4 1 | 3 2 | 3 1 1 | 2 2 1 | 2 1 1 1 | 1 1 1 1 1` (7 partitio
 ## 5. AI usage
 
 - **Tool:** Claude (Anthropic), in Claude Code.
-- **Purpose:** explanations of Java syntax (methods, arrays, `Scanner`, `static`) and of how recursion replaces loops; reviewing my code for Tasks (I wrote it myself and fixed the errors it pointed out).
+- **Purpose:** explanations of Java syntax (methods, arrays, `Scanner`, `static`) and of how recursion replaces loops; reviewing my code for Tasks (I wrote it myself and fixed the errors it pointed out); helping to format this report (structure, tables, screenshot layout) and checking my screenshots and hand-written work for mistakes.
