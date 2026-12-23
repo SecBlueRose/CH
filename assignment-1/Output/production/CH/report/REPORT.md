@@ -29,7 +29,9 @@ Barcode 262268 → last four digits 2268 → **x = 2268**, **v = 8**.
 
 Number of calls = number of digits of n in base b + 1 (the last call is the base case n = 0).
 
-![Task 1 output](images/task1.png)
+![Task 1 output: 2268 10](images/Task%201/task1.png)
+
+![Task 1 output: 2268 2](images/Task%201/task1%281%29.png)
 
 ### Task 2 — Maximum of an array (`ArrayMax.java`)
 
@@ -42,7 +44,13 @@ Number of calls = number of digits of n in base b + 1 (the last call is the base
 | 1 / 42 | 42 | 1 |
 | 0 | Wrong input | – |
 
-![Task 2 output](images/task2.png)
+![Task 2 output: 6 / 3 -7 12 5 12 0](images/Task%202/task2.png)
+
+![Task 2 output: 3 / -5 -2 -9](images/Task%202/task2%281%29.png)
+
+![Task 2 output: 1 / 42](images/Task%202/task2%282%29.png)
+
+![Task 2 output: 0 (wrong input)](images/Task%202/task2%283%29.png)
 
 ### Task 3 — aⁿ mod m (`PowerMod.java`)
 
@@ -63,9 +71,19 @@ Prediction: `powSlow` needs n + 1 calls, `powFast` needs ⌊log₂ n⌋ + 2 call
 
 **Difference:** the slow version removes only 1 from n per call (linear, O(n)); the fast version halves n per call (logarithmic, O(log n)). For n = 1000 it is 1001 vs 11 calls.
 
-**n = 1 000 000:** `powSlow` would need 1 000 001 nested calls. Every call stays on the call stack until the deeper call returns, and the stack is limited, so Java throws `StackOverflowError` (in my run after about 9 249 calls; the program catches it and prints a message). `powFast` needs only 21 calls and works fine.
+**n = 1 000 000:** `powSlow` would need 1 000 001 nested calls. Every call stays on the call stack until the deeper call returns, and the stack is limited, so Java throws `StackOverflowError` (in my run after 9 424 calls; the program catches it and prints a message). `powFast` needs only 21 calls and works fine.
 
-![Task 3 output](images/task3.png)
+![Task 3 output: 3 13 1000](images/Task%203/task3.png)
+
+![Task 3 output: 3 2268 1000](images/Task%203/task3%281%29.png)
+
+![Task 3 output: n = 10](images/Task%203/task3%282%29.png)
+
+![Task 3 output: n = 100](images/Task%203/task3%283%29.png)
+
+![Task 3 output: n = 1000](images/Task%203/task3%284%29.png)
+
+![Task 3 output: n = 1 000 000](images/Task%203/task3%285%29.png)
 
 ### Task 4 — G(n) = G(n−1) + G(n−2) (`FibonacciLike.java`)
 
@@ -83,9 +101,17 @@ Base cases G(0) = p and G(1) = q, otherwise two recursive calls. Results are not
 
 Tree of calls for G(5) (hand-drawn):
 
-![G(5) call tree](images/g5_tree.jpg)
+![G(5) call tree](images/Task%205/task5.jpg)
 
-![Task 4 output](images/task4.png)
+![Task 4 output: G(20), p = 0, q = 1](images/Task%204/task4.png)
+
+![Task 4 output: G(20), p = 2, q = 5](images/Task%204/task4%281%29.png)
+
+![Task 4 output: n = 5](images/Task%204/task4%282%29.png)
+
+![Task 4 output: n = 10](images/Task%204/task4%283%29.png)
+
+![Task 4 output: n = 15](images/Task%204/task4%284%29.png)
 
 ### Task 5 — Work by hand
 
@@ -97,7 +123,7 @@ Returning back: 0 → 2 → 4 → 10 → 18. Result 18, 5 calls.
 
 Each call prints n before the recursive call and again after it. On the way down the calls print 11, 9, 7, 5, 3, 1; `mystery(-1)` stops immediately. On the way back the calls finish in reverse order (last in, first out on the stack), and each prints its n again: 1, 3, 5, 7, 9, 11. That is why the output is symmetric.
 
-![Hand trace](images/task5_trace.jpg)
+![Hand trace](images/Task%205/task5%281%29.jpg)
 
 ### Task 6 — Tower of Hanoi (`Hanoi.java`)
 
@@ -113,7 +139,7 @@ Each call prints n before the recursive call and again after it. On the way down
 
 **n = 10, disk 3:** disk k moves 2ⁿ⁻ᵏ times, so disk 3 moves 2⁷ = **128** times (confirmed by counting the lines `disk 3:` in the output).
 
-![Task 6 output, n = 4](images/task6.png)
+![Task 6 output, n = 4](images/Task%206/task6.png)
 
 ### Task 7 — Variant 8: partitions of n into non-increasing parts (`Partitions.java`)
 
@@ -130,9 +156,11 @@ Example: 5 → `5 | 4 1 | 3 2 | 3 1 1 | 2 2 1 | 2 1 1 1 | 1 1 1 1 1` (7 partitio
 
 **Growth:** the number of calls follows the number of partitions p(n): every answer is a leaf of the call tree, and each answer costs only a few extra calls (about n/2). p(n) grows faster than any polynomial but slower than 2ⁿ (≈ e^(π√(2n/3)) / (4n√3)): from n = 10 to n = 20 the calls grow about 19 times, while 2ⁿ would grow 1024 times.
 
-![Task 7 output](images/task7.png)
+![Task 7 output: n = 5](images/Task%207/task7.png)
+
+![Task 7 output: n = 10](images/Task%207/task7%281%29.png)
 
 ## 5. AI usage
 
 - **Tool:** Claude (Anthropic), in Claude Code.
-- **Purpose:** explanations of Java syntax (methods, arrays, `Scanner`, `static`) and of how recursion replaces loops; reviewing my code for Tasks (I wrote it myself and fixed the errors it pointed out).
+- **Purpose:** explanations of Java syntax (methods, arrays, `Scanner`, `static`) and of how recursion replaces loops; reviewing my code for Tasks (I wrote it myself and fixed the errors it pointed out); helping to format this report (structure, tables, screenshot layout) and checking my screenshots and hand-written work for mistakes.
